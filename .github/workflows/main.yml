@@ -1,0 +1,35 @@
+
+name: My First GitHub Actions Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  first-job:
+    name: Build and Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Print Welcome Message
+        run: echo "Hello! My GitHub Actions Pipeline is Running"
+
+      - name: Check Runner OS
+        run: uname -a
+
+      - name: Check Java Version
+        run: java -version
+
+      - name: Check Maven Version
+        run: mvn -version
+
+      - name: Pipeline Success Message
+        run: echo "Congratulations! Pipeline Executed Successfully"
